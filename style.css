@@ -1,0 +1,267 @@
+/* =================================================
+   RESET + FONT
+   ================================================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+body {
+  background: #f3f6f9;
+  color: #2d3436;
+  padding: 30px;
+  line-height: 1.6;
+}
+
+/* =================================================
+   TYPOGRAPHY
+   ================================================= */
+
+h1 {
+  font-weight: 700;
+}
+h2 {
+  font-weight: 600;
+}
+
+[data-testid="bookItemTitle"] {
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  font-size: 18px;
+  color: #2f3640;
+}
+
+[data-testid="bookItemAuthor"],
+[data-testid="bookItemYear"] {
+  font-weight: 500;
+  font-size: 14px;
+  color: #636e72;
+  margin-bottom: 4px;
+}
+
+/* =================================================
+   HEADER
+   ================================================= */
+
+header h1 {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+/* =================================================
+   FORM CARD
+   ================================================= */
+
+section {
+  background: white;
+  max-width: 520px;
+  margin: 0 auto 30px auto;
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+section h2 {
+  margin-bottom: 18px;
+}
+
+/* inputs */
+
+input[type="text"],
+input[type="number"] {
+  width: 100%;
+  padding: 13px 14px;
+  margin-top: 8px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  border: 1px solid #dcdde1;
+  outline: none;
+  transition: 0.25s;
+  font-size: 14px;
+}
+
+input:focus {
+  border-color: #19c3e6;
+  box-shadow: 0 0 0 3px rgba(25, 195, 230, 0.18);
+}
+
+/* checkbox */
+
+input[type="checkbox"] {
+  margin-right: 8px;
+  transform: scale(1.2);
+}
+
+/* submit button */
+
+#bookFormSubmit {
+  width: 100%;
+  margin-top: 12px;
+  padding: 14px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #19c3e6, #12a9c8);
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+#bookFormSubmit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(25, 195, 230, 0.35);
+}
+
+/* =================================================
+   RAK BUKU GRID
+   ================================================= */
+
+#incompleteBookList,
+#completeBookList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+
+/* =================================================
+   CARD BUKU
+   ================================================= */
+
+[data-testid="bookItem"] {
+  background: white;
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+  transition: 0.25s;
+}
+
+[data-testid="bookItem"]:hover {
+  transform: translateY(-6px);
+}
+
+[data-testid="bookItem"] > div {
+  margin-top: 14px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* =================================================
+   BUTTON STYLE
+   ================================================= */
+
+:root {
+  --primary: #19c3e6;
+  --primary-hover: #12a9c8;
+  --danger: #ff5a5a;
+  --danger-hover: #e04848;
+  --warning: #ffc933;
+  --warning-hover: #e6b52c;
+}
+
+button {
+  border: none;
+  padding: 10px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: 0.25s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+button:hover {
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+  transform: translateY(-1px);
+}
+
+/* selesai / pindah rak */
+[data-testid="bookItemIsCompleteButton"] {
+  background: var(--primary);
+  color: white;
+}
+[data-testid="bookItemIsCompleteButton"]:hover {
+  background: var(--primary-hover);
+}
+
+/* hapus */
+[data-testid="bookItemDeleteButton"] {
+  background: var(--danger);
+  color: white;
+}
+[data-testid="bookItemDeleteButton"]:hover {
+  background: var(--danger-hover);
+}
+
+/* edit */
+[data-testid="bookItemEditButton"] {
+  background: var(--warning);
+  color: #2d3436;
+}
+[data-testid="bookItemEditButton"]:hover {
+  background: var(--warning-hover);
+}
+
+/* =================================================
+   REAL ICON (SVG MASK) — FIX
+   ================================================= */
+
+[data-testid="bookItemIsCompleteButton"]::before,
+[data-testid="bookItemDeleteButton"]::before,
+[data-testid="bookItemEditButton"]::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  display: inline-block;
+  background: currentColor;
+  margin-right: 6px;
+}
+
+/* ceklis */
+[data-testid="bookItemIsCompleteButton"]::before {
+  -webkit-mask: url("https://api.iconify.design/mdi/check-bold.svg") no-repeat
+    center / contain;
+  mask: url("https://api.iconify.design/mdi/check-bold.svg") no-repeat center /
+    contain;
+}
+
+/* hapus */
+[data-testid="bookItemDeleteButton"]::before {
+  -webkit-mask: url("https://api.iconify.design/mdi/trash-can-outline.svg")
+    no-repeat center / contain;
+  mask: url("https://api.iconify.design/mdi/trash-can-outline.svg") no-repeat
+    center / contain;
+}
+
+/* edit */
+[data-testid="bookItemEditButton"]::before {
+  -webkit-mask: url("https://api.iconify.design/mdi/pencil-outline.svg")
+    no-repeat center / contain;
+  mask: url("https://api.iconify.design/mdi/pencil-outline.svg") no-repeat
+    center / contain;
+}
+
+/* =================================================
+   RESPONSIVE
+   ================================================= */
+
+/* tablet */
+@media (max-width: 900px) {
+  body {
+    padding: 20px;
+  }
+  section {
+    max-width: 100%;
+  }
+}
+
+/* hp */
+@media ;
