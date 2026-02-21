@@ -5,25 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Bookshelf App</title>
 
-    <!-- Impor script kamu di sini -->
-    <!-- Lampirkan `defer` jika pemanggilan dilakukan dalam <head> -->
     <script defer src="main.js"></script>
     <link rel="stylesheet" href="style.css" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
       rel="stylesheet"
     />
   </head>
+
   <body>
     <header>
       <h1>Bookshelf App</h1>
     </header>
 
     <main>
+      <!-- TAMBAH BUKU -->
       <section>
-        <h2>Tambah Buku Baru</h2>
+        <h2 id="formTitle">Tambah Buku Baru</h2>
         <form id="bookForm" data-testid="bookForm">
           <div>
             <label for="bookFormTitle">Judul</label>
@@ -32,8 +33,10 @@
               type="text"
               required
               data-testid="bookFormTitleInput"
+              placeholder="Masukkan judul buku..."
             />
           </div>
+
           <div>
             <label for="bookFormAuthor">Penulis</label>
             <input
@@ -41,8 +44,10 @@
               type="text"
               required
               data-testid="bookFormAuthorInput"
+              placeholder="Nama penulis..."
             />
           </div>
+
           <div>
             <label for="bookFormYear">Tahun</label>
             <input
@@ -50,8 +55,10 @@
               type="number"
               required
               data-testid="bookFormYearInput"
+              placeholder="Tahun terbit..."
             />
           </div>
+
           <div>
             <label for="bookFormIsComplete">Selesai dibaca</label>
             <input
@@ -60,16 +67,28 @@
               data-testid="bookFormIsCompleteCheckbox"
             />
           </div>
-          <button
-            id="bookFormSubmit"
-            type="submit"
-            data-testid="bookFormSubmitButton"
-          >
-            <span>Masukkan Buku ke rak</span>
-          </button>
+
+          <div class="form-actions">
+            <button
+              id="bookFormSubmit"
+              type="submit"
+              data-testid="bookFormSubmitButton"
+            >
+              <span id="submitBtnText">Masukkan Buku ke rak</span>
+            </button>
+            <button
+              type="button"
+              id="cancelEdit"
+              class="btn-cancel"
+              style="display: none"
+            >
+              Batal Edit
+            </button>
+          </div>
         </form>
       </section>
 
+      <!-- SEARCH -->
       <section>
         <h2>Cari Buku</h2>
         <form id="searchBook" data-testid="searchBookForm">
@@ -78,6 +97,7 @@
             id="searchBookTitle"
             type="text"
             data-testid="searchBookFormTitleInput"
+            placeholder="Cari judul buku..."
           />
           <button
             id="searchSubmit"
@@ -89,50 +109,21 @@
         </form>
       </section>
 
+      <!-- RAK BELUM SELESAI -->
       <section>
-        <h2>Belum selesai dibaca</h2>
-
-        <div id="incompleteBookList" data-testid="incompleteBookList">
-          <!-- 
-            Ini adalah struktur HTML untuk masing-masing buku.
-            Pastikan susunan elemen beserta atribut data-testid menyesuaikan seperti contoh ini.
-          -->
-          <div data-bookid="123123123" data-testid="bookItem">
-            <h3 data-testid="bookItemTitle">Judul Buku 1</h3>
-            <p data-testid="bookItemAuthor">Penulis: Penulis Buku 1</p>
-            <p data-testid="bookItemYear">Tahun: 2030</p>
-            <div>
-              <button data-testid="bookItemIsCompleteButton">
-                Selesai dibaca
-              </button>
-              <button data-testid="bookItemDeleteButton">Hapus Buku</button>
-              <button data-testid="bookItemEditButton">Edit Buku</button>
-            </div>
-          </div>
-        </div>
+        <h2>
+          Belum selesai dibaca <span class="badge" id="incompleteCount">0</span>
+        </h2>
+        <div id="incompleteBookList" data-testid="incompleteBookList"></div>
       </section>
 
+      <!-- RAK SELESAI -->
       <section>
-        <h2>Selesai dibaca</h2>
-
-        <div id="completeBookList" data-testid="completeBookList">
-          <!-- 
-            Ini adalah struktur HTML untuk masing-masing buku.
-            Pastikan susunan elemen beserta atribut data-testid menyesuaikan seperti contoh ini.
-          -->
-          <div data-bookid="456456456" data-testid="bookItem">
-            <h3 data-testid="bookItemTitle">Judul Buku 2</h3>
-            <p data-testid="bookItemAuthor">Penulis: Penulis Buku 2</p>
-            <p data-testid="bookItemYear">Tahun: 2030</p>
-            <div>
-              <button data-testid="bookItemIsCompleteButton">
-                Selesai dibaca
-              </button>
-              <button data-testid="bookItemDeleteButton">Hapus Buku</button>
-              <button data-testid="bookItemEditButton">Edit Buku</button>
-            </div>
-          </div>
-        </div>
+        <h2>
+          Selesai dibaca
+          <span class="badge badge-green" id="completeCount">0</span>
+        </h2>
+        <div id="completeBookList" data-testid="completeBookList"></div>
       </section>
     </main>
   </body>
